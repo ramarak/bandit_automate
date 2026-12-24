@@ -98,3 +98,9 @@ pw10=$(run_bandit 9 "$pw9" "strings data.txt | grep '^====' | tail -n 1 | awk 'N
 echo -e "[+] ${GRAY}pass bandit10: ${GREEN}$pw10${NC}"
 save_pass 10 "$pw10"
 
+# ===== Nivel 10 -> 11 =====
+echo -e "${BLUE}[*] Resolviendo bandit10...${NC}"
+pw11=$(run_bandit 10 "$pw10" "cat data.txt | base64 -d | awk '{print \$4}'")
+echo -e "[+] ${GRAY}pass bandit11: ${GREEN}$pw11${NC}"
+save_pass 11 "$pw11"
+
