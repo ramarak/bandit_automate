@@ -1,4 +1,5 @@
 #!/bin/bash
+# Author: ramarak
 
 # Colores ANSI
 BLUE='\033[0;34m'
@@ -79,17 +80,21 @@ pw7=$(run_bandit 6 "$pw6" "find / -user bandit7 -group bandit6 -size 33c 2>/dev/
 echo -e "[+] ${GRAY}pass bandit7: ${GREEN}$pw7${NC}"
 save_pass 7 "$pw7"
 
+# ===== Nivel 7 -> 8 =====
+echo -e "${BLUE}[*] Resolviendo bandit7...${NC}"
+pw8=$(run_bandit 7 "$pw7" "grep \"millionth\" data.txt | awk 'NF {print \$NF}'")
+echo -e "[+] ${GRAY}pass bandit8: ${GREEN}$pw8${NC}"
+save_pass 8 "$pw8"
 
+# ===== Nivel 8 -> 9 =====
+echo -e "${BLUE}[*] Resolviendo bandit8...${NC}"
+pw9=$(run_bandit 8 "$pw8" "cat data.txt | sort | uniq -u")
+echo -e "[+] ${GRAY}pass bandit9: ${GREEN}$pw9${NC}"
+save_pass 9 "$pw9"
 
-
-
-
-
-
-
-
-
-
-
-
+# ===== Nivel 9 -> 10 =====
+echo -e "${BLUE}[*] Resolviendo bandit9...${NC}"
+pw10=$(run_bandit 9 "$pw9" "strings data.txt | grep '^====' | tail -n 1 | awk 'NF {print \$NF}'")
+echo -e "[+] ${GRAY}pass bandit10: ${GREEN}$pw10${NC}"
+save_pass 10 "$pw10"
 
